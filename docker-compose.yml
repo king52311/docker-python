@@ -1,0 +1,19 @@
+services:
+  findme-server:
+    image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/python:3.11.9-slim-bullseye 
+    container_name: findme-server
+    working_dir: /app
+    environment:
+      - TZ=Asia/Shanghai  # 1. 设置环境变量（双重保险，部分Python库和后端框架会直接读取它）
+    volumes:
+      - ./findme-server:/app
+      - ./bashrc:/root/.bashrc
+      - /home/anaconda3:/home/anaconda3
+      # 2. 核心修改：将宿主机的时区和本地时间配置同步映射进容器
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    command: >
+      sh -c "bash /app/auto_start.sh"
+    ports:
+      - "5000:8000"
+    restart: always   # ✅ 强制自动重启（推荐生产）
