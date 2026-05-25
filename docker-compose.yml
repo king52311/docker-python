@@ -8,6 +8,7 @@ services:
     volumes:
       - ./findme-server:/app
       - ./bashrc:/root/.bashrc
+      - ./ffmpeg:/usr/bin/ffmpeg
       - /home/anaconda3:/home/anaconda3
       # 2. 核心修改：将宿主机的时区和本地时间配置同步映射进容器
       - /etc/timezone:/etc/timezone:ro
